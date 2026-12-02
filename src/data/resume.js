@@ -27,29 +27,39 @@ export const education = [
   },
 ]
 
+// Self-assessed category experience, including work beyond selected projects.
+// 1: Learning, 2: Hands-on practice, 3: Applied in projects, 4: Extensive experience.
+export const experienceLevels = ['Learning', 'Hands-on practice', 'Applied in projects', 'Extensive experience']
+
 export const skills = [
   {
     group: 'Programming',
+    experience: 3,
     items: ['Python', 'Java', 'C', 'C++', 'SQL'],
   },
   {
     group: 'AI / ML',
+    experience: 3,
     items: ['Machine Learning', 'Deep Learning', 'Computer Vision', 'LLMs', 'Statistical Modeling'],
   },
   {
     group: 'Frameworks & Libraries',
-    items: ['PyTorch', 'Scikit-learn', 'NumPy', 'Pandas', 'OpenCV', 'YOLOv8', 'OpenAI API'],
+    experience: 3,
+    items: ['PyTorch', 'Scikit-learn', 'NumPy', 'Pandas', 'OpenCV', 'YOLOv8', 'OpenAI API', 'Anthropic API'],
   },
   {
     group: 'Robotics',
+    experience: 2,
     items: ['ROS 2', 'Autonomous Systems', 'Perception Systems'],
   },
   {
     group: 'Cloud & Databases',
+    experience: 2,
     items: ['AWS', 'Azure', 'Firebase', 'MongoDB'],
   },
   {
     group: 'Tools',
+    experience: 3,
     items: ['Docker', 'Linux', 'Git', 'Tableau'],
   },
 ]
