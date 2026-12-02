@@ -46,13 +46,13 @@ export default function PortfolioChat() {
       {open && (
         <section role="dialog" aria-modal="false" aria-labelledby="portfolio-chat-title" onKeyDown={e => { if (e.key === 'Escape') close() }} className="mb-3 w-[calc(100vw-2rem)] sm:w-96 max-h-[calc(100dvh-7rem)] rounded-2xl border border-line bg-bg shadow-2xl flex flex-col overflow-hidden">
           <div className="flex items-center justify-between p-4 border-b border-line">
-            <div><h2 id="portfolio-chat-title" className="text-slate-100 font-semibold">Ask about Dheeraj</h2><p className="text-xs text-slate-400 mt-1">AI portfolio assistant</p></div>
+            <div><h2 id="portfolio-chat-title" className="text-slate-100 font-semibold">Dheeraj</h2><p className="text-xs text-slate-400 mt-1">AI assistant for Dheeraj Kiran Enna</p></div>
             <button type="button" onClick={close} aria-label="Close chat" className="p-3 text-slate-300 focus-visible:outline focus-visible:outline-cyan-glow"><X size={20} /></button>
           </div>
           <div className="overflow-y-auto p-4 space-y-4 h-80" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions">
-            <p className="text-sm text-slate-400">Hi! Ask me about Dheeraj’s experience, projects, education, or skills.</p>
+            <p className="text-sm text-slate-400">Hi, I’m Dheeraj, an AI assistant for Dheeraj Kiran Enna. Ask me about his experience, projects, education, or skills.</p>
             {!messages.length && <div className="flex flex-col gap-2">{suggestions.map(text => <button key={text} type="button" disabled={busy} onClick={() => send(text)} className="text-left text-sm text-cyan-glow border border-line rounded-xl p-3 hover:bg-panel focus-visible:outline focus-visible:outline-cyan-glow">{text}</button>)}</div>}
-            {messages.map((message, i) => <div key={i} className={`rounded-xl p-3 text-sm whitespace-pre-wrap break-words ${message.role === 'user' ? 'bg-cyan-glow/10 text-slate-100 ml-6' : 'bg-panel text-slate-300 mr-3'}`}><span className="block text-xs text-slate-400 mb-1">{message.role === 'user' ? 'You' : 'AI assistant'}</span>{message.content}</div>)}
+            {messages.map((message, i) => <div key={i} className={`rounded-xl p-3 text-sm whitespace-pre-wrap break-words ${message.role === 'user' ? 'bg-cyan-glow/10 text-slate-100 ml-6' : 'bg-panel text-slate-300 mr-3'}`}><span className="block text-xs text-slate-400 mb-1">{message.role === 'user' ? 'You' : 'Dheeraj · AI'}</span>{message.content}</div>)}
             {busy && <p role="status" className="text-sm text-slate-400">Thinking…</p>}
             <div ref={end} />
           </div>
@@ -67,7 +67,7 @@ export default function PortfolioChat() {
           </div>
         </section>
       )}
-      <button ref={launcher} type="button" onClick={() => open ? close() : setOpen(true)} aria-expanded={open} aria-label={open ? 'Close portfolio assistant' : 'Ask about Dheeraj'} className="ml-auto flex items-center gap-2 rounded-full border border-cyan-glow/40 bg-panel px-5 py-3 text-cyan-glow shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-glow"><MessageCircle size={20} /><span className="text-sm font-semibold">Ask about me</span></button>
+      <button ref={launcher} type="button" onClick={() => open ? close() : setOpen(true)} aria-expanded={open} aria-label={open ? 'Close Dheeraj chat' : 'Chat with Dheeraj'} className="ml-auto flex items-center gap-2 rounded-full border border-cyan-glow/40 bg-panel px-5 py-3 text-cyan-glow shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-glow"><MessageCircle size={20} /><span className="text-sm font-semibold">Chat with Dheeraj</span></button>
     </div>
   )
 }
