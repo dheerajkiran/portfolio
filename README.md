@@ -46,3 +46,25 @@ public/                         # resume PDF, avatar, favicon
 ## Deployment
 
 Deployed on [Vercel](https://vercel.com). Pushes to `main` trigger a production build; build settings are pinned in [`vercel.json`](vercel.json).
+
+## Portfolio assistant
+
+The floating assistant answers questions from the public facts in `src/data/resume.js`.
+Update that file to expand its knowledge. Both the main portfolio and project pages include chat.
+
+Configure these **server-side** environment variables in Vercel:
+
+- `CHAT_PROVIDER`: `openai` or `anthropic`.
+- `CHAT_MODEL`: the exact model ID enabled in your provider account.
+- `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`: the matching provider key.
+
+Redeploy after configuring variables. Never use a `VITE_` prefix for secrets.
+For local API testing, copy `.env.example` to `.env.local`, fill it privately,
+and run `vercel dev` using the Vercel CLI. Plain `npm run dev` serves only the frontend.
+The assistant displays an unavailable message until provider configuration is complete.
+Conversations stay in browser memory and reset on reload; the server forwards recent
+messages to the selected provider. OpenAI requests disable response storage.
+
+Requests allow up to 20 alternating messages with 2,000 characters each and cap output
+length. Before enabling a public production key, configure rate limits in Vercel Firewall
+and provider spending controls; application-level distributed rate limiting is not included.
