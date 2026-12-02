@@ -30,7 +30,7 @@ export const education = [
 export const skills = [
   {
     group: 'Programming',
-    items: ['Python', 'Java', 'C', 'SQL'],
+    items: ['Python', 'Java', 'C', 'C++', 'SQL'],
   },
   {
     group: 'AI / ML',
@@ -46,7 +46,7 @@ export const skills = [
   },
   {
     group: 'Cloud & Databases',
-    items: ['AWS', 'Firebase', 'MongoDB'],
+    items: ['AWS', 'Azure', 'Firebase', 'MongoDB'],
   },
   {
     group: 'Tools',
