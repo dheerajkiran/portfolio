@@ -1,6 +1,6 @@
 import SectionHeading from './SectionHeading.jsx'
 import Reveal from './Reveal.jsx'
-import { skills, experienceLevels } from '../data/resume.js'
+import { skills, experienceLevels, experienceLabel } from '../data/resume.js'
 
 function SkillsOverview() {
   const point = (i, radius) => {
@@ -17,7 +17,7 @@ function SkillsOverview() {
           <title id="toolkit-title">Self-assessed experience across six technical areas</title>
           <desc id="toolkit-description">
             Self-assessed category experience on a four-level scale: 1 Learning, 2 Hands-on practice, 3 Applied in projects, 4 Extensive experience.
-            {skills.map(group => `${group.group}: ${group.experience} of 4, ${experienceLevels[group.experience - 1]}.`).join(' ')}
+            {skills.map(group => `${group.group}: ${group.experience} of 4, ${experienceLabel(group.experience)}.`).join(' ')}
           </desc>
           {[40, 80, 120, 160].map(radius => <polygon key={radius} points={polygon(radius)} fill="none" stroke="currentColor" className="text-slate-700" />)}
           {skills.map((group, i) => {
@@ -37,7 +37,7 @@ function SkillsOverview() {
           <polygon points={experiencePolygon} fillOpacity="0.12" strokeWidth="2" className="fill-cyan-glow stroke-cyan-glow" />
           {skills.map((group, i) => {
             const [x, y] = point(i, group.experience * 40)
-            return <circle key={group.group} cx={x} cy={y} r="5" className="fill-cyan-glow"><title>{group.group}: {group.experience}/4 — {experienceLevels[group.experience - 1]}</title></circle>
+            return <circle key={group.group} cx={x} cy={y} r="5" className="fill-cyan-glow"><title>{group.group}: {group.experience}/4 — {experienceLabel(group.experience)}</title></circle>
           })}
           {[1, 2, 3, 4].map(level => (
             <text key={level} x="258" y={230 - level * 40 + 5} fontSize="12" className="fill-slate-400">{level}</text>
@@ -46,7 +46,7 @@ function SkillsOverview() {
         <ol className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-slate-400 mt-2">
           {experienceLevels.map((label, i) => <li key={label}><span className="text-cyan-glow font-mono">{i + 1}</span> · {label}</li>)}
         </ol>
-        <p className="text-sm text-slate-500 text-center mt-5">Self-assessed experience, including work beyond selected projects. Levels describe each category overall.</p>
+        <p className="text-sm text-slate-500 text-center mt-5">Self-assessed experience, including work beyond selected projects. Scores describe each category overall; decimals indicate experience between the labeled levels.</p>
       </div>
     </Reveal>
   )
@@ -65,7 +65,7 @@ export default function Skills() {
             <Reveal key={group.group} delay={i * 0.06}>
               <div className="h-full border border-line rounded-2xl p-6 bg-bg/60 hover:border-cyan-glow/40 transition-colors">
                 <p className="section-label text-xs text-cyan-glow mb-4">{group.group}</p>
-                <p className="text-sm text-slate-400 mb-4">{group.experience}/4 · {experienceLevels[group.experience - 1]}</p>
+                <p className="text-sm text-slate-400 mb-4">{group.experience}/4 · {experienceLabel(group.experience)}</p>
                 <div className="flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <span

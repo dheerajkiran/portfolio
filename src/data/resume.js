@@ -31,30 +31,38 @@ export const education = [
 // 1: Learning, 2: Hands-on practice, 3: Applied in projects, 4: Extensive experience.
 export const experienceLevels = ['Learning', 'Hands-on practice', 'Applied in projects', 'Extensive experience']
 
+export function experienceLabel(value) {
+  const lower = Math.floor(value)
+  const upper = Math.ceil(value)
+  return lower === upper
+    ? experienceLevels[lower - 1]
+    : `${experienceLevels[lower - 1]} → ${experienceLevels[upper - 1]}`
+}
+
 export const skills = [
   {
     group: 'Programming',
-    experience: 3,
+    experience: 3.5,
     items: ['Python', 'Java', 'C', 'C++', 'SQL'],
   },
   {
     group: 'AI / ML',
-    experience: 3,
+    experience: 3.5,
     items: ['Machine Learning', 'Deep Learning', 'Computer Vision', 'LLMs', 'Statistical Modeling'],
   },
   {
     group: 'Frameworks & Libraries',
-    experience: 3,
+    experience: 3.5,
     items: ['PyTorch', 'Scikit-learn', 'NumPy', 'Pandas', 'OpenCV', 'YOLOv8', 'OpenAI API', 'Anthropic API'],
   },
   {
     group: 'Robotics',
-    experience: 2,
+    experience: 3,
     items: ['ROS 2', 'Autonomous Systems', 'Perception Systems'],
   },
   {
     group: 'Cloud & Databases',
-    experience: 2,
+    experience: 2.7,
     items: ['AWS', 'Azure', 'Firebase', 'MongoDB'],
   },
   {
