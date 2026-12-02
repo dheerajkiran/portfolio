@@ -1,7 +1,6 @@
 import SectionHeading from './SectionHeading.jsx'
 import Reveal from './Reveal.jsx'
 import { projects } from '../data/resume.js'
-import { ArrowUpRight } from 'lucide-react'
 
 export default function Projects() {
   return (
@@ -23,20 +22,14 @@ export default function Projects() {
                 </div>
 
                 <h3 className="font-display text-lg font-semibold text-slate-100 mb-3">
-                  {p.title}
+                  <a
+                    href={`/projects/${p.slug}`}
+                    className="relative hover:text-cyan-glow underline decoration-cyan-glow/40 underline-offset-4 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-glow"
+                  >
+                    {p.title}
+                  </a>
                 </h3>
                 <p className="text-sm text-slate-400 leading-relaxed mb-5">{p.summary}</p>
-
-                <ul className="space-y-2 mb-6 text-sm text-slate-400">
-                  {p.bullets.map((b) => (
-                    <li key={b} className="flex gap-2">
-                      <span className="text-cyan-glow mt-1.5 shrink-0">
-                        <ArrowUpRight size={11} />
-                      </span>
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
 
                 <div className="mt-auto flex flex-wrap gap-2 pt-4 border-t border-line">
                   {p.stack.map((s) => (

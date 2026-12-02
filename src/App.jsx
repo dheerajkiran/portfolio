@@ -1,3 +1,4 @@
+import ProjectDetail from './components/ProjectDetail.jsx'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
@@ -12,6 +13,12 @@ import useTheme from './hooks/useTheme.js'
 
 export default function App() {
   const { theme, toggleTheme } = useTheme()
+
+  const isProjectPage = window.location.pathname.startsWith('/projects/')
+
+  if (isProjectPage) {
+    return <ProjectDetail />
+  }
 
   return (
     <div className="bg-bg min-h-screen font-body">

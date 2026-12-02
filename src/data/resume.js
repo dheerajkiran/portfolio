@@ -56,6 +56,7 @@ export const skills = [
 
 export const projects = [
   {
+    slug: 'autonomous-perception-system',
     title: 'Autonomous Perception System',
     date: '2026',
     tag: 'In Progress',
@@ -69,6 +70,7 @@ export const projects = [
     stack: ['Computer Vision', 'Perception', 'Modular Architecture'],
   },
   {
+    slug: 'emotion-aware-analytics-system',
     title: 'Emotion-Aware Analytics System',
     date: '2025',
     tag: 'LLM Pipeline',
@@ -83,6 +85,7 @@ export const projects = [
     stack: ['OpenAI API', 'Firebase', 'Google Sheets', 'Dashboarding'],
   },
   {
+    slug: 'ai-powered-assistive-vision-system',
     title: 'AI-Powered Assistive Vision System',
     date: '2023 – 2024',
     tag: 'Real-Time Perception',
