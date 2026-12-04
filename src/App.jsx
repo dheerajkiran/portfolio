@@ -1,3 +1,4 @@
+import PortfolioChat from './components/PortfolioChat.jsx'
 import ProjectDetail from './components/ProjectDetail.jsx'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
@@ -17,7 +18,7 @@ export default function App() {
   const isProjectPage = window.location.pathname.startsWith('/projects/')
 
   if (isProjectPage) {
-    return <ProjectDetail />
+    return <><ProjectDetail /><PortfolioChat /></>
   }
 
   return (
@@ -32,6 +33,7 @@ export default function App() {
       <GithubActivity />
       <Contact />
       <Footer />
+      <PortfolioChat />
     </div>
   )
 }
