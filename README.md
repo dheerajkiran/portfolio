@@ -54,8 +54,8 @@ Update that file to expand its knowledge. Both the main portfolio and project pa
 
 Configure these **server-side** environment variables in Vercel:
 
-- `CHAT_PROVIDER`: `openai` or `anthropic`.
-- `CHAT_MODEL`: the exact model ID enabled in your provider account.
+- `CHAT_PROVIDER`: `anthropic` (default); `openai` is also supported.
+- `CHAT_MODEL`: `claude-haiku-4-5` for Claude, or another exact model ID enabled in your provider account.
 - `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`: the matching provider key.
 
 Redeploy after configuring variables. Never use a `VITE_` prefix for secrets.

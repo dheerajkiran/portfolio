@@ -19,7 +19,7 @@ export default async function handler(req, res) {
       messages.at(-1).role !== 'user') {
     return res.status(400).json({ error: 'Send a valid conversation with messages under 2,000 characters.' })
   }
-  const provider = process.env.CHAT_PROVIDER || 'openai'
+  const provider = process.env.CHAT_PROVIDER || 'anthropic'
   const model = process.env.CHAT_MODEL
   const key = provider === 'anthropic' ? process.env.ANTHROPIC_API_KEY : process.env.OPENAI_API_KEY
   if (!['openai', 'anthropic'].includes(provider) || !key || !model) {
