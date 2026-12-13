@@ -7,3 +7,6 @@ dist
 .env.*
 !.env.example
 .vercel
+
+# Raw source downloads may contain private LinkedIn account data.
+knowledge/sources/

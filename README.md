@@ -18,7 +18,7 @@ Requires Node.js 18 or newer.
 
 ```bash
 npm install
-npm run dev       # start the dev server at http://localhost:5173
+npm run dev       # frontend and chat API at http://localhost:5173
 npm run build     # production build into dist/
 npm run preview   # serve the production build locally
 ```
@@ -49,8 +49,30 @@ Deployed on [Vercel](https://vercel.com). Pushes to `main` trigger a production 
 
 ## Portfolio assistant
 
-The floating assistant answers questions from the public facts in `src/data/resume.js`.
-Update that file to expand its knowledge. Both the main portfolio and project pages include chat.
+The floating assistant uses retrieval-augmented generation (RAG) to answer questions
+from `src/data/resume.js` and curated documents in `knowledge/documents.json`.
+Both the main portfolio and project pages include chat and numbered source references.
+
+The server splits documents into overlapping passages, ranks them with BM25 keyword
+search, and sends up to eight relevant excerpts to the configured AI provider. No
+embedding API or vector database is required. Source titles and links come from server
+metadata; the UI displays the sources cited by the model. Citations identify retrieved
+evidence but are not an automated check that each generated claim is correct. Questions
+with no matching evidence receive a missing-information response without a model call.
+
+This first version searches imported snapshots rather than live LinkedIn/GitHub accounts.
+Keyword retrieval has limited paraphrase matching, and a retrieved subset cannot establish
+an exhaustive list or total count. Only the existing portfolio facts are indexed initially;
+the LinkedIn export and paper full text have not been imported. Updating a resume PDF
+alone does not update chat knowledge. See [knowledge/README.md](knowledge/README.md) for
+document and LinkedIn CSV import commands.
+
+Inspect retrieval without using an API key:
+
+```bash
+npm run knowledge:search -- "What certifications does Dheeraj have?"
+npm test
+```
 
 Configure these **server-side** environment variables in Vercel:
 
@@ -59,8 +81,9 @@ Configure these **server-side** environment variables in Vercel:
 - `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`: the matching provider key.
 
 Redeploy after configuring variables. Never use a `VITE_` prefix for secrets.
-For local API testing, copy `.env.example` to `.env.local`, fill it privately,
-and run `vercel dev` using the Vercel CLI. Plain `npm run dev` serves only the frontend.
+For local chat, copy `.env.example` to `.env.local`, fill it privately,
+and run `npm run dev`. Vite serves the same `/api/chat` handler used on Vercel.
+`npm run preview` serves the built frontend only; it does not run the API.
 The assistant displays an unavailable message until provider configuration is complete.
 Conversations stay in browser memory and reset on reload; the server forwards recent
 messages to the selected provider. OpenAI requests disable response storage.

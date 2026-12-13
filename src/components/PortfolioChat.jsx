@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { MessageCircle, X } from 'lucide-react'
 
-const suggestions = ['Tell me about Dheeraj’s experience', 'What projects has he built?', 'What are his technical skills?']
+const suggestions = ['Tell me about Dheeraj’s experience', 'What projects has he built?', 'What has he published?', 'What certifications does he have?']
 
 export default function PortfolioChat() {
   const [open, setOpen] = useState(false)
@@ -29,11 +29,11 @@ export default function PortfolioChat() {
     try {
       const response = await fetch('/api/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: conversation }), signal: AbortSignal.timeout(30000),
+        body: JSON.stringify({ messages: conversation.map(({ role, content }) => ({ role, content })) }), signal: AbortSignal.timeout(30000),
       })
       const data = await response.json()
       if (!response.ok || typeof data.answer !== 'string') throw new Error(data.error || 'The assistant could not respond.')
-      setMessages([...conversation, { role: 'assistant', content: data.answer }])
+      setMessages([...conversation, { role: 'assistant', content: data.answer, sources: data.sources || [] }])
     } catch (err) {
       setMessages(conversation.slice(0, -1))
       setDraft(content)
@@ -50,9 +50,26 @@ export default function PortfolioChat() {
             <button type="button" onClick={close} aria-label="Close chat" className="p-3 text-slate-300 focus-visible:outline focus-visible:outline-cyan-glow"><X size={20} /></button>
           </div>
           <div className="overflow-y-auto p-4 space-y-4 h-80" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions">
-            <p className="text-sm text-slate-400">Hi, I’m DJ, an AI assistant for Dheeraj Kiran Enna. Ask me about his experience, projects, education, or skills.</p>
+            <p className="text-sm text-slate-400">Hi, I’m DJ, an AI assistant for Dheeraj Kiran Enna. Ask me about his experience, projects, research, or certifications. I’ll cite the sources behind my answers.</p>
             {!messages.length && <div className="flex flex-col gap-2">{suggestions.map(text => <button key={text} type="button" disabled={busy} onClick={() => send(text)} className="text-left text-sm text-cyan-glow border border-line rounded-xl p-3 hover:bg-panel focus-visible:outline focus-visible:outline-cyan-glow">{text}</button>)}</div>}
-            {messages.map((message, i) => <div key={i} className={`rounded-xl p-3 text-sm whitespace-pre-wrap break-words ${message.role === 'user' ? 'bg-cyan-glow/10 text-slate-100 ml-6' : 'bg-panel text-slate-300 mr-3'}`}><span className="block text-xs text-slate-400 mb-1">{message.role === 'user' ? 'You' : 'DJ · AI'}</span>{message.content}</div>)}
+            {messages.map((message, i) => (
+              <div key={i} className={`rounded-xl p-3 text-sm whitespace-pre-wrap break-words ${message.role === 'user' ? 'bg-cyan-glow/10 text-slate-100 ml-6' : 'bg-panel text-slate-300 mr-3'}`}>
+                <span className="block text-xs text-slate-400 mb-1">{message.role === 'user' ? 'You' : 'DJ · AI'}</span>
+                {message.content}
+                {message.role === 'assistant' && message.sources?.length > 0 && (
+                  <div className="mt-3 pt-2 border-t border-line whitespace-normal">
+                    <p className="text-xs text-slate-400 mb-1">Sources</p>
+                    <ul className="space-y-1">
+                      {message.sources.map(source => <li key={source.id} className="text-xs">
+                        {source.url
+                          ? <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-cyan-glow underline underline-offset-2 focus-visible:outline focus-visible:outline-cyan-glow">[{source.id}] {source.title}</a>
+                          : <span className="text-slate-400">[{source.id}] {source.title}</span>}
+                      </li>)}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            ))}
             {busy && <p role="status" className="text-sm text-slate-400">Thinking…</p>}
             <div ref={end} />
           </div>
