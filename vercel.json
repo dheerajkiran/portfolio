@@ -4,7 +4,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/chat.js": {
-      "includeFiles": "knowledge/documents.json"
+      "includeFiles": "knowledge/dheeraj-kiran-enna.md"
     }
   },
   "rewrites": [

@@ -1,8 +1,26 @@
 # Chatbot knowledge
 
-The chatbot starts with the public facts in `src/data/resume.js`. Additional approved
-content goes into `documents.json`, which is loaded only by the server. Anything
-imported can be quoted to visitors, so review each source before importing it.
+The chatbot retrieves all its factual context from one editable master document:
+[dheeraj-kiran-enna.md](dheeraj-kiran-enna.md). It consolidates the existing portfolio,
+About section, and downloadable resume, and records source differences and gaps.
+Anything in its indexed sections can be quoted to visitors.
+
+## Edit the master document
+
+Write professional facts under `##` topic headings such as `Education`, `Projects`,
+`Publications`, and `Certifications`. Use `###` headings for individual items. Put
+`Source: https://...` or a portfolio path such as `Source: /#about` under a heading
+to attach a citation link. Subsections inherit their parent's source until they
+provide their own. Without a source URL, chat displays a plain source title.
+
+The introduction before the first `##` heading is for editorial context and is not
+indexed. Keep missing-information notes with the relevant facts as well. Each
+section is retrieved independently; long sections are split into overlapping chunks.
+The document is loaded by the server, with no generated index to rebuild.
+
+Update this document when new information arrives and reconcile conflicting dates,
+contact details, and claims. The website's visible sections still use `resume.js`;
+changes to either source do not automatically rewrite the other.
 
 ## Add GitHub project notes or paper text
 
@@ -38,16 +56,18 @@ Availability and columns depend on your export. Each row becomes a searchable re
 including nonempty fields such as issuer, dates, description, and credential URL.
 Messages, contacts, and other archive categories are rejected by the CSV importer.
 
-Imported data is copied to `knowledge/documents.json`, a tracked file intended for
-public chatbot knowledge. Raw downloads under `knowledge/sources/` stay gitignored.
+The importer adds readable sections to the master document, a tracked file intended
+for public chatbot knowledge. Raw downloads under `knowledge/sources/` stay gitignored.
 Do not import the whole archive or store sensitive downloads under `public/`.
 
 ## Refresh and verify
 
 Running the same import with the same title and source URL replaces that source's
-records. Changing the title or URL creates a separate source. To remove an imported
-source, remove its records from `documents.json`; IDs share a source prefix. Keep
-`documents.json` as an array (use `[]` to remove all imported documents).
+imported section, preserving the other sections. Changing the title or URL creates
+a separate source. Imported sections have `imported-source` start/end comments;
+keep those comments intact for reimporting. To remove a source, delete its entire
+block including both comments. Reimporting overwrites manual edits inside that
+source's block, so put additional curated notes in a separate section.
 
 ```bash
 npm run knowledge:search -- "What AWS certification does Dheeraj have?"
@@ -56,6 +76,6 @@ npm run dev
 ```
 
 Restart the dev server after imports. To update a deployed chatbot, include the
-curated `documents.json` in the deployment and redeploy. Imported content does not
+master document in the deployment and redeploy. Imported content does not
 automatically update the portfolio's visible sections; those still use `resume.js`.
 Resolve conflicting dates or claims in the underlying sources before publishing.

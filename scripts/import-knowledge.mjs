@@ -35,7 +35,7 @@ const allowedCsv = new Set(['profile', 'skills', 'certifications', 'positions', 
 export function importDocuments({ file, title, url }, content) {
   const extension = extname(file).toLowerCase()
   if (!['.md', '.txt', '.csv'].includes(extension)) throw new Error('Use a .md, .txt, or supported LinkedIn .csv file. Extract PDF text first.')
-  if (!title?.trim() || title.length > 200) throw new Error('Provide --title with 1–200 characters.')
+  if (!title?.trim() || title.length > 200 || /[\r\n]/.test(title)) throw new Error('Provide --title with 1–200 characters on one line.')
   const sourceUrl = url ? safeSourceUrl(url) : null
   if (url && !sourceUrl) throw new Error('Provide an http(s) source URL or a portfolio section/project path.')
   const sourceId = createHash('sha256').update(`${title.trim()}\n${sourceUrl || ''}`).digest('hex').slice(0, 16)
@@ -58,16 +58,33 @@ export function importDocuments({ file, title, url }, content) {
   return { sourceId, documents: records.map((record, index) => ({ id: `${sourceId}-${index}`, ...record, url: sourceUrl })) }
 }
 
+export function mergeIntoMasterDocument(markdown, { sourceId, documents }, title) {
+  const start = `<!-- imported-source:${sourceId}:start -->`
+  const end = `<!-- imported-source:${sourceId}:end -->`
+  const oneLine = value => value.replace(/[\r\n]+/g, ' ').replace(/<!--|-->/g, '')
+  const sections = documents.map(document => [
+    `### ${oneLine(document.title)}`, '', `Source: ${document.url || ''}`,
+    `Category: ${document.category}`, '',
+    // Quoting preserves imported Markdown while keeping its headings/metadata inert.
+    ...document.text.split('\n').map(line => `> ${line.replace(/<!--/g, '&lt;!--').replace(/-->/g, '--&gt;')}`),
+  ].join('\n')).join('\n\n')
+  const block = `${start}\n\n## ${oneLine(title)}\n\n${sections}\n\n${end}`
+  const startIndex = markdown.indexOf(start), endIndex = markdown.indexOf(end)
+  if ((startIndex < 0) !== (endIndex < 0) || (startIndex >= 0 && endIndex < startIndex)) {
+    throw new Error('The existing imported source block is incomplete. Repair its start/end markers before reimporting.')
+  }
+  if (startIndex >= 0) return `${markdown.slice(0, startIndex)}${block}${markdown.slice(endIndex + end.length)}`
+  return `${markdown.trimEnd()}\n\n${block}\n`
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   try {
     const { values } = parseArgs({ options: { file: { type: 'string' }, title: { type: 'string' }, url: { type: 'string' } } })
     if (!values.file) throw new Error('Usage: npm run knowledge:import -- --file PATH --title "Source title" [--url URL]')
     if (statSync(values.file).size > 2 * 1024 * 1024) throw new Error('Import one document smaller than 2 MB at a time.')
-    const { sourceId, documents } = importDocuments(values, readFileSync(values.file, 'utf8'))
-    const target = new URL('../knowledge/documents.json', import.meta.url)
-    const existing = JSON.parse(readFileSync(target, 'utf8'))
-    const updated = [...existing.filter(document => !document.id.startsWith(`${sourceId}-`)), ...documents]
-    writeFileSync(target, `${JSON.stringify(updated, null, 2)}\n`)
-    console.log(`Imported ${documents.length} record(s). Restart the dev server or redeploy to load the updated knowledge. Reusing the same title and URL replaces this source.`)
+    const imported = importDocuments(values, readFileSync(values.file, 'utf8'))
+    const target = new URL('../knowledge/dheeraj-kiran-enna.md', import.meta.url)
+    writeFileSync(target, mergeIntoMasterDocument(readFileSync(target, 'utf8'), imported, values.title))
+    console.log(`Added ${imported.documents.length} record(s) to knowledge/dheeraj-kiran-enna.md. Restart the dev server or redeploy to load the updated knowledge. Reusing the same title and URL replaces this source's imported section.`)
   } catch (error) { console.error(error.message); process.exitCode = 1 }
 }

@@ -50,10 +50,11 @@ Deployed on [Vercel](https://vercel.com). Pushes to `main` trigger a production 
 ## Portfolio assistant
 
 The floating assistant uses retrieval-augmented generation (RAG) to answer questions
-from `src/data/resume.js` and curated documents in `knowledge/documents.json`.
+from one editable master document: [knowledge/dheeraj-kiran-enna.md](knowledge/dheeraj-kiran-enna.md).
 Both the main portfolio and project pages include chat and numbered source references.
 
-The server splits documents into overlapping passages, ranks them with BM25 keyword
+The server reads the master document, preserves its section headings and source links,
+splits long sections into overlapping passages, ranks them with BM25 keyword
 search, and sends up to eight relevant excerpts to the configured AI provider. No
 embedding API or vector database is required. Source titles and links come from server
 metadata; the UI displays the sources cited by the model. Citations identify retrieved
@@ -62,10 +63,12 @@ with no matching evidence receive a missing-information response without a model
 
 This first version searches imported snapshots rather than live LinkedIn/GitHub accounts.
 Keyword retrieval has limited paraphrase matching, and a retrieved subset cannot establish
-an exhaustive list or total count. Only the existing portfolio facts are indexed initially;
-the LinkedIn export and paper full text have not been imported. Updating a resume PDF
-alone does not update chat knowledge. See [knowledge/README.md](knowledge/README.md) for
-document and LinkedIn CSV import commands.
+an exhaustive list or total count. The master document currently consolidates the
+portfolio and downloadable resume, including source differences and missing details.
+The LinkedIn export, repository-specific details, and paper full text have not been
+supplied. Update the master document to update chat knowledge; editing `resume.js` or
+replacing a PDF alone does not update it. See [knowledge/README.md](knowledge/README.md)
+for editing guidance and document/LinkedIn CSV import commands.
 
 Inspect retrieval without using an API key:
 
